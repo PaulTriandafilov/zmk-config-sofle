@@ -68,11 +68,11 @@
             // Enc: tap = desktop left/right (Ctrl+←/→), hold = MOUSE layer
 
             bindings = <
-&kp ESC    &kp N1  &kp N2     &kp N3  &kp N4               &kp N5                                                &kp N6               &kp N7               &kp N8     &kp N9     &kp N0    &kp RBKT
-&kp TAB    &kp Q   &kp W      &kp E   &kp R                &kp T                                                 &kp Y                &kp U                &kp I      &kp O      &kp P     &kp LBKT
-&kp MINUS  &kp A   &kp S      &kp D   &kp F                &kp G                                                 &kp H                &kp J                &kp K      &kp L      &kp SEMI  &kp SQT
-&kp LSHFT  &kp Z   &kp X      &kp C   &kp V                &kp B           &lt MOUSE DESK_L    &lt MOUSE DESK_R  &kp N                &kp M                &kp COMMA  &kp DOT    &kp FSLH  &kp RSHFT
-                   &kp LCTRL  &mo FN  &hm BACKSPACE LCTRL  &hm LALT SPACE  &hm LGUI RET        &hm RGUI RET      &hm RIGHT_ALT SPACE  &hm BACKSPACE RCTRL  &sl NUM    &kp RCTRL
+&kp ESC    &kp N1  &kp N2     &kp N3  &kp N4                      &kp N5                                                &kp N6               &kp N7                       &kp N8     &kp N9     &kp N0    &kp RBKT
+&kp TAB    &kp Q   &kp W      &kp E   &kp R                       &kp T                                                 &kp Y                &kp U                        &kp I      &kp O      &kp P     &kp LBKT
+&kp MINUS  &kp A   &kp S      &kp D   &kp F                       &kp G                                                 &kp H                &kp J                        &kp K      &kp L      &kp SEMI  &kp SQT
+&kp LSHFT  &kp Z   &kp X      &kp C   &kp V                       &kp B           &lt MOUSE DESK_L    &lt MOUSE DESK_R  &kp N                &kp M                        &kp COMMA  &kp DOT    &kp FSLH  &kp RSHFT
+                   &kp LCTRL  &mo FN  &hm LEFT_CONTROL BACKSPACE  &hm LALT SPACE  &hm LGUI RET        &hm RGUI RET      &hm RIGHT_ALT SPACE  &hm RIGHT_CONTROL BACKSPACE  &sl NUM    &kp RCTRL
             >;
 
             sensor-bindings =
