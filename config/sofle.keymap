@@ -26,13 +26,13 @@
 #define MOUSE 3
 
 // Desktop switching on macOS (Defy macros M0/M1)
+
 #define DESK_L LC(LEFT)
 #define DESK_R LC(RIGHT)
 
 /* One-shot layer: same timeout as Kaleidoscope OneShot */
-&sl {
-    release-after-ms = <2500>;
-};
+
+&sl { release-after-ms = <2500>; };
 
 / {
     behaviors {
@@ -41,6 +41,7 @@
          * hold 250 ms, a quick tap-then-hold repeats the tap, a key pressed less
          * than 75 ms after the previous one always taps.
          */
+
         hm: dual_function {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -65,16 +66,17 @@
             // | Shift|   Z  |   X  |   C  |   V  |   B  | Enc  |      | Enc  |   N  |   M  |   ,  |   .  |   /  | Shift|
             //               | Ctrl |  Fn  | Space|Bs/Cmd|Ent/Opt|    |Ent/Opt|Bs/Cmd| Space| Num  | Ctrl |
             // Enc: tap = desktop left/right (Ctrl+←/→), hold = MOUSE layer
+
             bindings = <
-&kp ESC    &kp N1  &kp N2  &kp N3     &kp N4  &kp N5                                                     &kp N6  &kp N7  &kp N8     &kp N9   &kp N0    &kp RBKT
-&kp TAB    &kp Q   &kp W   &kp E      &kp R   &kp T                                                      &kp Y   &kp U   &kp I      &kp O    &kp P     &kp LBKT
-&kp MINUS  &kp A   &kp S   &kp D      &kp F   &kp G                                                      &kp H   &kp J   &kp K      &kp L    &kp SEMI  &kp SQT
-&kp LSHFT  &kp Z   &kp X   &kp C      &kp V   &kp B         &lt MOUSE DESK_L     &lt MOUSE DESK_R        &kp N   &kp M   &kp COMMA  &kp DOT  &kp FSLH  &kp RSHFT
-                   &kp LCTRL  &mo FN  &kp SPACE  &hm LGUI BSPC  &hm LALT RET     &hm LALT RET  &hm LGUI BSPC  &kp SPACE  &sl NUM  &kp RCTRL
+&kp ESC    &kp N1  &kp N2     &kp N3  &kp N4               &kp N5                                                &kp N6               &kp N7               &kp N8     &kp N9     &kp N0    &kp RBKT
+&kp TAB    &kp Q   &kp W      &kp E   &kp R                &kp T                                                 &kp Y                &kp U                &kp I      &kp O      &kp P     &kp LBKT
+&kp MINUS  &kp A   &kp S      &kp D   &kp F                &kp G                                                 &kp H                &kp J                &kp K      &kp L      &kp SEMI  &kp SQT
+&kp LSHFT  &kp Z   &kp X      &kp C   &kp V                &kp B           &lt MOUSE DESK_L    &lt MOUSE DESK_R  &kp N                &kp M                &kp COMMA  &kp DOT    &kp FSLH  &kp RSHFT
+                   &kp LCTRL  &mo FN  &hm BACKSPACE LCTRL  &hm LALT SPACE  &hm LGUI RET        &hm RGUI RET      &hm RIGHT_ALT SPACE  &hm BACKSPACE RCTRL  &sl NUM    &kp RCTRL
             >;
 
             sensor-bindings =
-                <&inc_dec_kp C_VOL_UP C_VOL_DN>,
+                <&inc_dec_kp C_VOL_DN C_VOL_UP>,
                 <&inc_dec_kp C_BRIGHTNESS_DEC C_BRIGHTNESS_INC>;
         };
 
@@ -87,12 +89,13 @@
             // |      | PScr | Left | Down |Right | PgDn |                    |      |  4   |  5   |  6   |  +   |      |
             // | Shift|      |      |      |      |      |  ▽   |      |  ▽   |  .   |  1   |  2   |  3   | Enter|      |
             //               |  ▽   |      |  ▽   |  ▽   |  ▽   |      |      |  ▽   |  0   |      |      |
+
             bindings = <
-&kp ESC    &none     &none     &none     &none      &none                                     &kp KP_NUM  &none     &kp KP_DIVIDE  &kp KP_MULTIPLY  &kp EQUAL     &kp BSPC
-&kp TAB    &none     &kp HOME  &kp UP    &kp END    &kp PG_UP                                 &kp RC(F3)  &kp KP_N7 &kp KP_N8      &kp KP_N9        &kp KP_MINUS  &none
-&none      &kp PSCRN &kp LEFT  &kp DOWN  &kp RIGHT  &kp PG_DN                                 &none       &kp KP_N4 &kp KP_N5      &kp KP_N6        &kp KP_PLUS   &none
-&kp LSHFT  &none     &none     &none     &none      &none      &trans          &trans         &kp KP_DOT  &kp KP_N1 &kp KP_N2      &kp KP_N3        &kp KP_ENTER  &none
-                     &trans    &none     &trans     &trans     &trans          &none          &trans      &kp KP_N0 &none          &none
+&kp ESC    &none      &none     &none     &none      &none                        &kp KP_NUM  &none      &kp KP_DIVIDE  &kp KP_MULTIPLY  &kp EQUAL     &kp BSPC
+&kp TAB    &none      &kp HOME  &kp UP    &kp END    &kp PG_UP                    &kp RC(F3)  &kp KP_N7  &kp KP_N8      &kp KP_N9        &kp KP_MINUS  &none
+&none      &kp PSCRN  &kp LEFT  &kp DOWN  &kp RIGHT  &kp PG_DN                    &none       &kp KP_N4  &kp KP_N5      &kp KP_N6        &kp KP_PLUS   &none
+&kp LSHFT  &none      &none     &none     &none      &none      &trans    &trans  &kp KP_DOT  &kp KP_N1  &kp KP_N2      &kp KP_N3        &kp KP_ENTER  &none
+                      &trans    &none     &trans     &trans     &trans    &none   &trans      &kp KP_N0  &none          &none
             >;
         };
 
@@ -105,12 +108,13 @@
             // | Caps |      | Left | Down |Right | Vol- |                    |⇧⌘M   | Bri- |Sleep |Power |      |  \   |
             // |      |      |      | Stop | Play | Mute |  F6  |      |  F7  | BT0  | BT1  | BT2  | BT3  |BT clr|USB/BT|
             //               |      |  ▽   |      |      |      |      |      |      |      |      |      |
+
             bindings = <
-&kp GRAVE  &kp F1  &kp F2    &kp C_PREV  &kp C_NEXT   &kp F5                                        &kp F8         &kp F9         &kp F10        &kp F11        &kp F12     &kp EQUAL
-&none      &none   &none     &kp UP      &kp C_NEXT   &kp C_VOL_UP                                  &kp LA(LG(I))  &kp C_BRI_UP   &none          &none          &trans      &kp DEL
-&kp CAPS   &none   &kp LEFT  &kp DOWN    &kp RIGHT    &kp C_VOL_DN                                  &kp LS(LG(M))  &kp C_BRI_DN   &kp C_SLEEP    &kp C_POWER    &none       &kp BSLH
-&none      &none   &none     &kp C_STOP  &kp C_PP     &kp C_MUTE    &kp F6           &kp F7         &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_CLR  &out OUT_TOG
-                   &none     &trans      &none        &none         &none            &none          &none          &none          &none          &none
+&kp GRAVE  &kp F1  &kp F2    &kp C_PREV  &kp C_NEXT  &kp F5                          &kp F8         &kp F9        &kp F10       &kp F11       &kp F12     &kp EQUAL
+&none      &none   &none     &kp UP      &kp C_NEXT  &kp C_VOL_UP                    &kp LA(LG(I))  &kp C_BRI_UP  &none         &none         &trans      &kp DEL
+&kp CAPS   &none   &kp LEFT  &kp DOWN    &kp RIGHT   &kp C_VOL_DN                    &kp LS(LG(M))  &kp C_BRI_DN  &kp C_SLEEP   &kp C_POWER   &none       &kp BSLH
+&none      &none   &none     &kp C_STOP  &kp C_PP    &kp C_MUTE    &kp F6    &kp F7  &bt BT_SEL 0   &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_CLR  &out OUT_TOG
+                   &none     &trans      &none       &none         &none     &none   &none          &none         &none         &none
             >;
         };
 
@@ -123,12 +127,13 @@
             // |  ▽   |  ▽   |Desk ←|  ▽   |Desk →|  ▽   |                    |  ▽   | Ms ← | Ms ↓ | Ms → |  ▽   |  ▽   |
             // |  ▽   |  ▽   |  ▽   |  ▽   |  ▽   |  ▽   |  ▽   |      |  ▽   |  ▽   |Whl ↓ |  ▽   |  ▽   |  ▽   |  ▽   |
             //               |  ▽   |  ▽   |  ▽   |  ▽   |  ▽   |      |  ▽   |  ▽   | LClk | RClk |  ▽   |
+
             bindings = <
-&trans  &trans  &trans      &trans  &trans      &trans                              &trans  &trans          &trans          &trans           &trans  &trans
-&trans  &trans  &trans      &trans  &trans      &trans                              &trans  &msc SCRL_UP    &mmv MOVE_UP    &trans           &trans  &trans
-&trans  &trans  &kp DESK_L  &trans  &kp DESK_R  &trans                              &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans
-&trans  &trans  &trans      &trans  &trans      &trans   &trans           &trans    &trans  &msc SCRL_DOWN  &trans          &trans           &trans  &trans
-                &trans      &trans  &trans      &trans   &trans           &trans    &trans  &mkp LCLK       &mkp RCLK       &trans
+&trans  &trans  &trans      &trans  &trans      &trans                    &trans  &trans          &trans          &trans           &trans  &trans
+&trans  &trans  &trans      &trans  &trans      &trans                    &trans  &msc SCRL_UP    &mmv MOVE_UP    &trans           &trans  &trans
+&trans  &trans  &kp DESK_L  &trans  &kp DESK_R  &trans                    &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans  &trans
+&trans  &trans  &trans      &trans  &trans      &trans  &trans    &trans  &trans  &msc SCRL_DOWN  &trans          &trans           &trans  &trans
+                &trans      &trans  &trans      &trans  &trans    &trans  &trans  &mkp LCLK       &mkp RCLK       &trans
             >;
         };
     };
